@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hydration Agent</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ===== CONFIG SCREEN ===== -->
+  <div id="config-screen" class="screen hidden">
+    <div class="config-header">
+      <h2>⚙️ Settings</h2>
+      <button id="back-btn" class="icon-btn" title="Back to chat">✕</button>
+    </div>
+    <div class="config-body">
+      <p class="config-hint">Defaults are read from <code>env.json</code>. Override here to save to browser storage.</p>
+      <label for="host-input">Ollama Host</label>
+      <input type="text" id="host-input" placeholder="http://localhost:11434" autocomplete="off" />
+      <label for="model-input">Model</label>
+      <input type="text" id="model-input" placeholder="gemma4:26b" autocomplete="off" />
+      <button id="save-config-btn" class="primary-btn">Save</button>
+      <p id="config-status" class="status-msg"></p>
+    </div>
+  </div>
+
+  <!-- ===== CHAT SCREEN ===== -->
+  <div id="chat-screen" class="screen">
+    <div class="chat-header">
+      <span class="chat-title">💧 Hydration &amp; Nutrition Agent</span>
+      <button id="settings-btn" class="icon-btn" title="Settings">⚙️</button>
+    </div>
+    <div id="messages" class="messages"></div>
+    <div class="input-row">
+      <input type="text" id="user-input" placeholder="Type your message…" autocomplete="off" />
+      <button id="send-btn" class="send-btn">➤</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
